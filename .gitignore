@@ -1,0 +1,35 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+!backend/.env.example
+!frontend/*/.env.example
+!mobile/.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+backend/media/
+backend/staticfiles/
+.pytest_cache/
+.coverage
+
+# Node / React
+node_modules/
+dist/
+.vite/
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+mobile/.packages
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

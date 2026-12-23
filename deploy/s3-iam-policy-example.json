@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListOnlyMediaPrefix",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::your-unique-fashion-market-media",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["media/*"]
+        }
+      }
+    },
+    {
+      "Sid": "ReadWriteDeleteMediaOnly",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::your-unique-fashion-market-media/media/*"
+    }
+  ]
+}

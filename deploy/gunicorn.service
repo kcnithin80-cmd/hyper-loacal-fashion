@@ -1,0 +1,21 @@
+[Unit]
+Description=Gunicorn daemon for Hyperlocal Fashion Marketplace Django API
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/srv/fashion-marketplace/backend
+EnvironmentFile=/srv/fashion-marketplace/backend/.env
+ExecStart=/srv/fashion-marketplace/backend/.venv/bin/gunicorn \
+    --workers 3 \
+    --timeout 60 \
+    --access-logfile - \
+    --error-logfile - \
+    --bind unix:/run/gunicorn-fashion.sock \
+    config.wsgi:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
